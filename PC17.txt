@@ -1,0 +1,33 @@
+import 'package:flutter/foundation.dart'; // For kIsWeb
+import 'package:flutter/material.dart';
+import 'dart:io' show Platform; // For Platform checks
+
+void main() {
+  runApp(MaterialApp(home: PlatformTextExample()));
+}
+
+class PlatformTextExample extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    String displayText;
+
+    if (kIsWeb) {
+      displayText = "This is for the web!!";
+    } else if (Platform.isAndroid) {
+      displayText = "This is for android!!";
+    } else {
+      displayText = "This platform is not supported!";
+    }
+
+    return Scaffold(
+      appBar: AppBar(title: Text("Platform-Specific Text")),
+      body: Center(
+        child: Text(
+          displayText,
+          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          textAlign: TextAlign.center,
+        ),
+      ),
+    );
+  }
+}
